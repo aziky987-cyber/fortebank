@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>АО «ForteBank» — Пример сайта</title>
+  <meta name="description" content="Информационный сайт об услугах и тарифах АО «ForteBank» — пример шаблона." />
+  <style>
+    /* Reset-ish */
+    :root{
+      --accent:#0a66c2;
+      --muted:#6b7280;
+      --bg:#f7f8fa;
+      --card:#ffffff;
+      --radius:10px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding-bottom:60px;
+    }
+
+    /* Header */
+    header{
+      background:linear-gradient(90deg, #ffffffcc, #ffffffcc);
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(4px);
+      border-bottom:1px solid rgba(15,23,42,0.04);
+    }
+    .container{max-width:1100px; margin:0 auto; padding:18px;}
+    .nav{
+      display:flex; align-items:center; gap:18px; justify-content:space-between;
+    }
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;}
+    .brand svg{width:44px; height:44px; border-radius:8px; background:var(--accent); padding:6px; color:#fff}
+    nav ul{display:flex; gap:12px; list-style:none; margin:0; padding:0}
+    nav a{color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:8px}
+    nav a:hover{background:rgba(10,102,194,0.08); color:var(--accent)}
+    .cta{background:var(--accent); color:#fff; padding:8px 14px; border-radius:8px; text-decoration:none}
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:20px;
+      padding:48px 0;
+      align-items:center;
+    }
+    .hero-inner{display:flex; gap:24px; flex-direction:column;}
+    .hero h1{font-size:28px; margin:0 0 8px;}
+    .lead{color:var(--muted); margin:0 0 18px;}
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap;}
+    .search-card{
+      background:var(--card); padding:12px; border-radius:12px; box-shadow:0 6px 18px rgba(2,6,23,0.06);
+      display:flex; gap:8px; align-items:center; max-width:480px;
+    }
+    .search-card input{flex:1; border:0; outline:0; font-size:15px}
+    .grid{
+      display:grid; gap:18px; grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    }
+
+    /* Cards */
+    .card{background:var(--card); padding:18px; border-radius:var(--radius); box-shadow:0 6px 18px rgba(2,6,23,0.04);}
+    .card h3{margin:0 0 8px;}
+    .muted{color:var(--muted); font-size:14px}
+
+    /* Rates table */
+    table{width:100%; border-collapse:collapse; background:transparent}
+    th,td{padding:12px 10px; text-align:left; border-bottom:1px solid rgba(15,23,42,0.04)}
+    th{font-weight:600; background:transparent}
+
+    /* Footer */
+    footer{margin-top:36px; padding:28px 0; background:transparent; color:var(--muted)}
+    .footer-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:18px;}
+
+    /* Responsive */
+    @media(min-width:860px){
+      .hero{grid-template-columns: 1fr 420px}
+      .hero h1{font-size:34px}
+    }
+
+    /* Simple accordion for FAQ */
+    .faq button{width:100%; text-align:left; background:none; border:0; padding:12px 0; font-size:16px; cursor:pointer}
+    .faq .panel{max-height:0; overflow:hidden; transition:max-height .28s ease}
+    .footer-bottom{display:flex; gap:12px; justify-content:space-between; align-items:center; margin-top:18px; flex-wrap:wrap}
+    .small{font-size:13px; color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Основная навигация">
+      <a href="#" class="brand" aria-label="ForteBank: Главная">
+        <!-- Placeholder logo - замените на реальный -->
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="5" fill="#0a66c2"></rect>
+          <text x="50%" y="54%" text-anchor="middle" fill="#fff" font-size="11" font-family="Arial" dy=".35em">FB</text>
+        </svg>
+        <div>
+          <strong>АО «ForteBank»</strong><div class="small">Пример информационного сайта</div>
+        </div>
+      </a>
+
+      <nav aria-label="Ссылки по сайту">
+        <ul>
+          <li><a href="#about">О банке</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#rates">Тарифы</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="#login" class="cta">Интернет-банк</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <h1 id="hero-title">Банковские услуги для бизнеса и частных лиц</h1>
+        <p class="lead">Удобные счета, карты, кредиты и интернет-банк. Этот шаблон — пример страниц про АО «ForteBank».</p>
+        <div class="hero-actions">
+          <a class="cta" href="#services">Наши услуги</a>
+          <a href="#rates" class="muted" style="padding:8px 14px;">Тарифы и продукты</a>
+        </div>
+
+        <div style="margin-top:10px" class="search-card" role="search" aria-label="Поиск услуг">
+          <input type="search" id="quickSearch" placeholder="Найдите продукт или отделение (например: кредиты, карта)"/>
+          <button id="searchBtn" aria-label="Найти">🔎</button>
+        </div>
+
+        <div style="margin-top:20px" class="grid" aria-hidden="false">
+          <div class="card">
+            <h3>Онлайн-идентификация</h3>
+            <p class="muted">Регистрация за несколько минут через смартфон.</p>
+          </div>
+          <div class="card">
+            <h3>Карты и платежи</h3>
+            <p class="muted">Debit, credit, бесконтактные решения.</p>
+          </div>
+          <div class="card">
+            <h3>Кредиты</h3>
+            <p class="muted">Ипотека, автокредиты и быстрые персональные займы.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" aria-label="Контакты и быстрые ссылки">
+        <h3>Контакты</h3>
+        <p class="muted">Телефон: <strong>+7 (727) 123-45-67</strong><br/>E-mail: <a href="mailto:info@example.com">info@example.com</a></p>
+
+        <hr style="border:none;border-top:1px solid rgba(15,23,42,0.06);margin:12px 0" />
+
+        <h4>Быстрые ссылки</h4>
+        <ul style="padding-left:16px;color:var(--muted);margin:8px 0 0;">
+          <li><a href="#payments">Оплата услуг</a></li>
+          <li><a href="#branches">Отделения</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="about" style="margin-top:6px">
+      <div class="card">
+        <h2>О банке</h2>
+        <p class="muted">Краткая информация об АО «ForteBank». Здесь разместите официальную справку, миссию, лицензии и ссылки на отчётность. Обязательно проверьте и обновите юридические данные и контактную информацию.</p>
+      </div>
+    </section>
+
+    <section id="services" style="margin-top:18px">
+      <div class="card">
+        <h2>Услуги</h2>
+        <div class="grid" style="margin-top:12px">
+          <div>
+            <h3>Корпоративные счета</h3>
+            <p class="muted">Рассчётно-кассовое обслуживание для бизнеса, валютные операции и эквайринг.</p>
+          </div>
+          <div>
+            <h3>Физическим лицам</h3>
+            <p class="muted">Карты, вклады, кредиты, мобильный банк и страховые продукты.</p>
+          </div>
+          <div>
+            <h3>Дистанционное обслуживание</h3>
+            <p class="muted">Мобильное приложение и интернет-банк с авторизацией 2FA.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rates" style="margin-top:18px">
+      <div class="card">
+        <h2>Тарифы — примеры</h2>
+        <p class="muted">Ниже — тестовая таблица. Перед публикацией замените на официальные тарифы банка с датой и примечаниями.</p>
+
+        <table aria-describedby="rates-note" style="margin-top:12px">
+          <thead>
+            <tr>
+              <th>Продукт</th>
+              <th>Условия</th>
+              <th>Процент/Комиссия</th>
+              <th>Примечание</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Вклад «Надёжный»</td>
+              <td>6 мес., пополнение</td>
+              <td>7.5% годовых</td>
+              <td>Минимум 50 000</td>
+            </tr>
+            <tr>
+              <td>Потребительский кредит</td>
+              <td>До 5 лет</td>
+              <td>от 12% годовых</td>
+              <td>Зависит от скоринга</td>
+            </tr>
+            <tr>
+              <td>Эквайринг</td>
+              <td>Торговая POS-точка</td>
+              <td>1.2% — 2.0%</td>
+              <td>Зависит от оборота</td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="rates-note" class="small" style="margin-top:8px">Данные приведены только как пример. Официальные тарифы и правила содержатся на сайте банка и в отделениях.</p>
+      </div>
+    </section>
+
+    <section id="branches" style="margin-top:18px">
+      <div class="card">
+        <h2>Отделения и банкоматы</h2>
+        <p class="muted">Встраиваемая карта с отделениями. Ниже показан пример iframe карты — замените ссылку карты на вашу.</p>
+
+        <!-- Пример: замените src на URL встраиваемой карты Google Maps/Яндекс/другой карты с координатами -->
+        <div style="margin-top:12px">
+          <iframe title="Карта отделений (пример)" src="https://www.google.com/maps/embed?pb=!1m18!2m..." width="100%" height="320" style="border:0;border-radius:8px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <!-- Заметка: для рабочей карты укажите корректный URL, например через Google Maps -> Share -> Embed a map -->
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="margin-top:18px">
+      <div class="card">
+        <h2>Часто задаваемые вопросы</h2>
+        <div class="faq" style="margin-top:12px">
+          <div>
+            <button aria-expanded="false" aria-controls="faq1" class="faq-btn">Как открыть счёт?</button>
+            <div id="faq1" class="panel" aria-hidden="true"><p class="muted">Вы можете открыть счёт онлайн или в любом отделении. Подготовьте паспорт и ИИН/ИНН.</p></div>
+          </div>
+          <div>
+            <button aria-expanded="false" aria-controls="faq2" class="faq-btn">Какие документы нужны для кредита?</button>
+            <div id="faq2" class="panel" aria-hidden="true"><p class="muted">Паспорт, справка о доходах, при необходимости залог или поручительство.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" style="margin-top:18px">
+      <div class="card">
+        <h2>Обратная связь</h2>
+        <p class="muted">Отправьте сообщение — и мы свяжемся с вами в рабочее время.</p>
+
+        <form id="contactForm" style="margin-top:12px" novalidate>
+          <label class="small" for="name">Имя</label><br/>
+          <input id="name" name="name" type="text" required style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid rgba(15,23,42,0.06)"/>
+
+          <label class="small" for="email">E-mail</label><br/>
+          <input id="email" name="email" type="email" required style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid rgba(15,23,42,0.06)"/>
+
+          <label class="small" for="message">Сообщение</label><br/>
+          <textarea id="message" name="message" rows="4" required style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid rgba(15,23,42,0.06)"></textarea>
+
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+            <button type="submit" class="cta">Отправить</button>
+            <div class="muted small">Мы ответим в течение рабочего дня.</div>
+          </div>
+        </form>
+
+        <div id="formStatus" role="status" aria-live="polite" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <footer style="margin-top:18px">
+      <div class="footer-grid">
+        <div>
+          <strong>АО «ForteBank»</strong>
+          <div class="small" style="margin-top:6px">Юридический адрес: город, улица, дом. Лицензия №…</div>
+        </div>
+        <div>
+          <h4>Ссылки</h4>
+          <ul style="list-style:none;padding:0;margin:6px 0;color:var(--muted)">
+            <li><a href="#" class="small">Публичная оферта</a></li>
+            <li><a href="#" class="small">Политика конфиденциальности</a></li>
+            <li><a href="#" class="small">Отчётность</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Поддержка</h4>
+          <div class="small">help@example.com<br/>+7 (727) 123-45-67</div>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <div class="small">© <span id="year"></span> АО «ForteBank». Все права защищены.</div>
+        <div class="small">Сайт создан на основе шаблона — проверяйте официальные материалы банка.</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Small interactive behaviors: search alert, form validation, FAQ accordion, year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Search button (demo behavior)
+    document.getElementById('searchBtn').addEventListener('click', function(){
+      const q = document.getElementById('quickSearch').value.trim();
+      if(!q) {
+        alert('Введите запрос для поиска (пример: кредиты, карта, отделение).');
+      } else {
+        // Действие: можно заменить на реальную навигацию/фильтр
+        alert('Поиск: ' + q + '\nЭто демо — подключите реальный поиск на сайте.');
+      }
+    });
+
+    // Contact form simple validation + fake submit
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      if(!name || !email || !message){
+        status.textContent = 'Пожалуйста, заполните все поля.';
+        status.style.color = 'crimson';
+        return;
+      }
+      // Демонстрационная отправка: здесь нужно интегрировать серверный обработчик (fetch/ajax)
+      status.textContent = 'Сообщение отправлено. Спасибо!';
+      status.style.color = 'green';
+      form.reset();
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        if(expanded){
+          btn.setAttribute('aria-expanded','false');
+          panel.style.maxHeight = null;
+          panel.setAttribute('aria-hidden','true');
+        } else {
+          // close others
+          document.querySelectorAll('.faq .panel').forEach(p=>{
+            p.style.maxHeight = null; p.setAttribute('aria-hidden','true');
+          });
+          document.querySelectorAll('.faq-btn').forEach(b=>b.setAttribute('aria-expanded','false'));
+          btn.setAttribute('aria-expanded','true');
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+          panel.setAttribute('aria-hidden','false');
+        }
+      })
+    });
+
+    // Accessibility improvement: ensure keyboard focus visible
+    document.addEventListener('keyup', function(e){
+      if(e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+  </script>
+</body>
+</html>
